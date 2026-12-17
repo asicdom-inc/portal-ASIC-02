@@ -4,7 +4,7 @@ Portal institucional de **ASICDOM Connect** para instituciones gubernamentales, 
 
 - **Código de portal:** ASIC-02
 - **URL de acceso (login):** https://asicdom-acceso.vercel.app/
-- **URL del portal:** _(definir en despliegue, ej. https://asic-02.vercel.app)_
+- **URL del portal:** _(definir en despliegue, ej. [(https://asicdom-acceso.vercel.app/?portal=ASIC-02))_
 - **Back Office Central:** https://asicdom-backoffice.vercel.app/
 - **Ecosistema:** 8 portales ASICDOM Connect (ASIC-01 a ASIC-08)
 
