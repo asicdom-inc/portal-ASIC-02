@@ -1,0 +1,67 @@
+
+---
+
+## 10. Despliegue
+
+1. Subir `asic-02.html` al repositorio.
+2. Configurar `vercel.json` con rewrite `/` → `/asic-02.html`.
+3. Variables de entorno:
+   - `SUPABASE_URL`
+   - `SUPABASE_KEY`
+   - `PAYPAL_CLIENT_ID`
+4. Configurar redirección desde `asicdom-acceso.vercel.app` con rol `gov_entity` hacia ASIC-02.
+5. Verificar que el dominio esté en la lista de `return_url` de PayPal.
+
+---
+
+## 11. Seguridad y roles
+
+- **Roles internos:** publicador, evaluador técnico, jurídico, auditor interno, director de contrataciones.
+- **RLS en Supabase:** aislamiento por entidad (`organizations.id`) y por rol.
+- **MFA:** obligatorio para funcionarios (el Back Office ya tiene `mfa` en `users`).
+- **Auditoría:** toda acción sensible se registra en `audit`.
+- **Documentos sensibles:** TdR completos solo tras PIN; bitácora de accesos.
+
+---
+
+## 12. Matriz de alcance
+
+| Módulo | Must | Should | Could |
+|---|---|---|---|
+| Perfil institución (RNC, director técnico) | ✅ | | |
+| Publicar licitaciones | ✅ | | |
+| Pliegos versionados + PIN | ✅ | | |
+| Postulaciones recibidas | ✅ | | |
+| Ternas y evaluación comparativa | ✅ | | |
+| Verificación de habilitación | ✅ | | |
+| Denuncias y alertas | ✅ | | |
+| Expediente público / transparencia | ✅ | | |
+| Q&A y adendas | | ✅ | |
+| Roles internos | | ✅ | |
+| Multi-institución | | ✅ | |
+| Indicadores y reportes | | ✅ | |
+| Notificaciones y bandeja | | ✅ | |
+| Cooperación internacional | | ✅ | |
+| Firma digital | | | ✅ |
+| BOA/BOEDOM automático | | | ✅ |
+| Multi-idioma | | | ✅ |
+| Accesibilidad WCAG | | | ✅ |
+
+---
+
+## 13. Roadmap
+
+| Fase | Alcance |
+|---|---|
+| **Fase 1 (MVP)** | Perfil institución + publicar licitaciones + postulaciones + evaluación + terna + verificación de habilitación + denuncias. |
+| **Fase 2** | Q&A con adendas + expediente público + roles internos + notificaciones + indicadores. |
+| **Fase 3** | Post-adjudicación (contrato, supervisor, seguimiento, insignias CEMID) + cooperación internacional + BOA/BOEDOM + firma digital. |
+
+---
+
+## 14. Contacto institucional
+
+- **ASICDOM, Inc.** — Asociación de Ingeniería y Consultoría Dominicana.
+- **Soporte:** _(correo institucional)_
+- **Back Office:** https://asicdom-backoffice.vercel.app/
+- **Acceso:** https://asicdom-acceso.vercel.app/

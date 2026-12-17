@@ -1,0 +1,73 @@
+
+---
+
+## 5. Tipos de denuncia que puede radicar la entidad
+
+| Categoría | Ejemplos | Órgano destino |
+|---|---|---|
+| **Consultores/empresas** | Ejercicio sin registro, falsedad documental, mala práctica, incumplimiento contractual, plagio, publicidad sin PIN, violación de exclusividad. | CID, EDA, Comité 28, Suprema Corte, Protección al Emprendedor |
+| **Proceso de licitación** | Pliego con cláusulas abusivas, pliego sin PIN, adjudicación irregular, fraccionamiento, direccionamiento, falta de publicación BOA/BOEDOM. | Comité 28, CAG, Corte, Presidencia, Auditoría |
+| **Riesgo y calidad** | Riesgo sísmico no mitigado, insignia Seguro falsa, incumplimiento de bioseguridad, alerta de infraestructura crítica. | CEMID, EDA, COSEDE |
+| **Corrupción y transparencia** | Soborno, tráfico de influencias, información privilegiada, ocultamiento de sanciones, incumplimiento de transparencia. | Suprema Corte, Auditoría, CAG |
+| **Cooperación internacional** | Incumplimiento de contraparte local, título extranjero no homologado, uso indebido de MLA, desvío de fondos. | Tratados MLA, CDICEP, CAG, Auditoría |
+
+---
+
+## 6. Verificación de habilitación
+
+Antes de invitar o adjudicar, ASIC-02 consulta:
+
+- `professionals.verification_status` (CID)
+- `professionals.license_status`
+- `organizations.status` y `license_status` (EDA)
+- `sanctions` (si está sancionado)
+- `corte` (si tiene proceso deontológico abierto)
+
+Resultado: semáforo **verde / amarillo / rojo**. La adjudicación se bloquea en rojo.
+
+---
+
+## 7. Integración con el Back Office y Supabase
+
+- **Proyecto Supabase:** `qabbnjbdxngepbgtdvor.supabase.co`
+- **Tablas principales:**
+  - `organizations` (entidad)
+  - `opportunities` (licitaciones)
+  - `dossiers` (pliegos versionados, PIN)
+  - `applications` (postulaciones, puntaje, terna)
+  - `professionals` (consulta de habilitación)
+  - `sanctions` / `corte` (bloqueo)
+  - `committees` (comités y órganos)
+  - `qna` (preguntas y respuestas — tabla propuesta)
+  - `notifications` (retroalimentación a otros portales — tabla propuesta)
+  - `complaints` (denuncias — tabla propuesta)
+  - `audit` (trazabilidad)
+
+### Retroalimentación a los demás portales
+
+Cuando ASIC-02:
+
+| Acción | Inserta en `notifications` | Destino |
+|---|---|---|
+| Publica una licitación | `new_tender` | ASIC-01, ASIC-03, ASIC-04, ASIC-06 |
+| Responde una pregunta | `qa_answered` | Portal del asker |
+| Publica una adenda | `addendum` | Todos los que compraron PIN |
+| Cambia estado de postulación | `status_change` | Portal del postulante |
+| Adjudica | `awarded` / `status_change` | Ganador y no ganadores |
+
+Además, las respuestas públicas se muestran en el **expediente público** y las acciones críticas se registran en `audit`.
+
+---
+
+## 8. Pagos con PayPal
+
+- **Cuenta receptora:** `fedorabueno@gmail.com`
+- **Conceptos:** tasa de publicación de pliego, revisión Comité 28, otros derechos.
+- **SDK:** PayPal JS SDK (`client-id` de la cuenta receptora; reemplazar `TU_CLIENT_ID`).
+- **Payee:** `payee.email_address = fedorabueno@gmail.com` en `createOrder`.
+- **Producción:** crear la orden en servidor (Orders API).
+- **Trazabilidad:** registrar en `finance` y `audit`.
+
+---
+
+## 9. Estructura del proyecto
